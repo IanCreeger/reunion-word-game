@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    
+
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -19,23 +19,13 @@
                     fontFamily: {
                         sans: ['"Plus Jakarta Sans"', 'sans-serif'],
                         mono: ['"JetBrains Mono"', 'monospace'],
-                    },
-                    colors: {
-                        brand: {
-                            50: '#f0f9ff',
-                            100: '#e0f2fe',
-                            500: '#0ea5e9',
-                            600: '#0284c7',
-                            700: '#0369a1',
-                        }
                     }
                 }
             }
-        }
+        };
     </script>
 
     <style>
-        /* Custom Game Animations & Tactile Tile Styles */
         :root {
             --tile-bg: #ffffff;
             --tile-border: #e2e8f0;
@@ -53,18 +43,18 @@
             --tile-shadow: #0f172a;
             --tile-text: #f8fafc;
             --tile-hover: #273549;
-            --tile-selected-bg: #38bdf8;
-            --tile-selected-text: #0f172a;
-            --tile-selected-shadow: #0284c7;
+            --tile-selected-bg: #6366f1;
+            --tile-selected-text: #ffffff;
+            --tile-selected-shadow: #4338ca;
         }
 
         body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-family: "Plus Jakarta Sans", sans-serif;
             -webkit-tap-highlight-color: transparent;
             user-select: none;
         }
 
-        /* Tactile 3D-feel Game Tile */
+        /* Tactile Game Tile */
         .word-tile {
             background-color: var(--tile-bg);
             border: 2px solid var(--tile-border);
@@ -95,7 +85,6 @@
             transform: translateY(-2px);
         }
 
-        /* Animations */
         @keyframes shake {
             0%, 100% { transform: translateX(0); }
             20% { transform: translateX(-6px) rotate(-1deg); }
@@ -113,25 +102,24 @@
         }
 
         @keyframes popIn {
-            0% { opacity: 0; transform: scale(0.88) translateY(8px); }
+            0% { opacity: 0; transform: scale(0.9) translateY(6px); }
             70% { transform: scale(1.02) translateY(-1px); }
             100% { opacity: 1; transform: scale(1) translateY(0); }
         }
 
         .animate-pop-in {
-            animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            animation: popIn 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
         }
 
         @keyframes pulseHeart {
             0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.25); }
+            50% { transform: scale(1.28); }
         }
 
         .animate-pulse-once {
             animation: pulseHeart 0.35s ease-in-out;
         }
 
-        /* Custom Scrollbar for Modals */
         ::-webkit-scrollbar {
             width: 6px;
         }
@@ -144,21 +132,21 @@
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+<body class="bg-stone-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
 
     <!-- Top Navigation Bar -->
-    <header class="w-full border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md sticky top-0 z-30">
-        <div class="max-w-2xl mx-auto px-4 h-16 flex items-center justify-between">
-            <!-- Left Controls: Help & Archive -->
-            <div class="flex items-center gap-1.5">
-                <button id="btn-help" title="How to Play" class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="How to play">
+    <header class="w-full border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md sticky top-0 z-30">
+        <div class="max-w-2xl mx-auto px-3 sm:px-4 h-16 flex items-center justify-between">
+            <!-- Left Controls: Help & Calendar Archive -->
+            <div class="flex items-center gap-1">
+                <button id="btn-help" type="button" title="How to Play" class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="How to play">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <circle cx="12" cy="12" r="10"></circle>
                         <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
                         <line x1="12" y1="17" x2="12.01" y2="17"></line>
                     </svg>
                 </button>
-                <button id="btn-archive" title="Puzzle Archive" class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Puzzle Archive">
+                <button id="btn-archive" type="button" title="Daily Calendar Archive" class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Daily Calendar Archive">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
                         <line x1="16" y1="2" x2="16" y2="6"></line>
@@ -166,54 +154,57 @@
                         <line x1="3" y1="10" x2="21" y2="10"></line>
                     </svg>
                 </button>
+                <button id="btn-stats" type="button" title="Statistics" class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Statistics">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <line x1="18" y1="20" x2="18" y2="10"></line>
+                        <line x1="12" y1="20" x2="12" y2="4"></line>
+                        <line x1="6" y1="20" x2="6" y2="14"></line>
+                    </svg>
+                </button>
             </div>
 
             <!-- Center Title & Puzzle Badge -->
             <div class="flex flex-col items-center">
                 <div class="flex items-center gap-2">
-                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-gradient-to-br from-sky-500 to-indigo-600 text-white font-extrabold text-sm shadow-sm">R</span>
-                    <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-slate-900 to-slate-600 dark:from-white dark:to-slate-300">
+                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-gradient-to-br from-indigo-600 to-violet-600 text-white font-extrabold text-sm shadow-sm">R</span>
+                    <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
                         REUNION
                     </h1>
                 </div>
                 <span id="puzzle-subtitle" class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                    Daily Puzzle #1
+                    Daily Puzzle
                 </span>
             </div>
 
             <!-- Right Controls: Practice, Create, Sound, Theme -->
-            <div class="flex items-center gap-1 sm:gap-1.5">
-                <button id="btn-practice" title="Endless Practice Mode (Random Puzzle)" class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Endless Practice Mode">
+            <div class="flex items-center gap-1">
+                <button id="btn-practice" type="button" title="Endless Practice Mode" class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Endless Practice Mode">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z"></path>
                     </svg>
                 </button>
-                <button id="btn-create" title="Create & Share Custom Puzzle" class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Create Custom Puzzle">
+                <button id="btn-create" type="button" title="Create Custom Puzzle" class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Create Custom Puzzle">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <line x1="12" y1="5" x2="12" y2="19"></line>
                         <line x1="5" y1="12" x2="19" y2="12"></line>
                     </svg>
                 </button>
-                <button id="btn-sound" title="Toggle Sound Effects" class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Toggle Sound">
-                    <!-- Sound On Icon -->
+                <button id="btn-sound" type="button" title="Toggle Sound Effects" class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Toggle Sound">
                     <svg id="icon-sound-on" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
                         <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
                         <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
                     </svg>
-                    <!-- Sound Off Icon -->
                     <svg id="icon-sound-off" class="w-5 h-5 hidden text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
                         <line x1="23" y1="9" x2="17" y2="15"></line>
                         <line x1="17" y1="9" x2="23" y2="15"></line>
                     </svg>
                 </button>
-                <button id="btn-theme" title="Toggle Dark Mode" class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Toggle Dark Mode">
-                    <!-- Moon Icon -->
+                <button id="btn-theme" type="button" title="Toggle Dark Mode" class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Toggle Dark Mode">
                     <svg id="icon-moon" class="w-5 h-5 dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
                     </svg>
-                    <!-- Sun Icon -->
                     <svg id="icon-sun" class="w-5 h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <circle cx="12" cy="12" r="5"></circle>
                         <line x1="12" y1="1" x2="12" y2="3"></line>
@@ -232,52 +223,55 @@
 
     <!-- Main Game Container -->
     <main class="flex-1 w-full max-w-xl mx-auto px-4 py-5 flex flex-col justify-between">
-        
-        <!-- Top Status & Theme Hint -->
+
+        <!-- Fallback Error Banner (Hidden unless an unexpected runtime issue occurs) -->
+        <div id="fatal-error-banner" class="hidden mb-4 p-4 rounded-2xl bg-rose-500/15 border border-rose-500/40 text-rose-800 dark:text-rose-200 text-sm">
+            <div class="font-bold mb-1">Puzzle Recovery Notice</div>
+            <p id="fatal-error-text" class="text-xs mb-2">Something interrupted puzzle initialization.</p>
+            <button id="btn-recover-reset" type="button" class="px-3 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-bold">
+                Reset &amp; Load Fresh Puzzle
+            </button>
+        </div>
+
         <div>
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-4 bg-white dark:bg-slate-900 p-3.5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+            <!-- Top Status & Theme Hint -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3 bg-white dark:bg-slate-900 p-3.5 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-sm">
                 <div>
-                    <span class="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400 block">Theme Hint</span>
-                    <p id="puzzle-theme" class="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-100">Loading theme...</p>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 block">Theme Hint</span>
+                    <p id="puzzle-theme" class="text-sm sm:text-base font-extrabold text-slate-800 dark:text-slate-100">Loading theme...</p>
                 </div>
                 <div class="flex items-center gap-3">
                     <div class="text-right">
-                        <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 block">Reunited</span>
+                        <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 block">Reunited</span>
                         <span id="progress-counter" class="text-sm font-extrabold font-mono text-slate-800 dark:text-slate-100">0 / 8</span>
                     </div>
                     <div class="h-8 w-[1px] bg-slate-200 dark:bg-slate-800"></div>
                     <div class="text-right">
-                        <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 block">Lives</span>
-                        <div id="lives-container" class="flex items-center gap-1 mt-0.5" aria-label="Remaining lives">
-                            <!-- Hearts injected via JS -->
-                        </div>
+                        <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 block">Lives</span>
+                        <div id="lives-container" class="flex items-center gap-1 mt-0.5" aria-label="Remaining lives"></div>
                     </div>
                 </div>
             </div>
 
             <!-- Toast Notification Banner -->
-            <div class="h-9 mb-3 flex items-center justify-center">
+            <div class="h-9 mb-2 flex items-center justify-center">
                 <div id="toast-banner" class="opacity-0 pointer-events-none transition-all duration-200 transform -translate-y-1 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold shadow-md bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900">
                     Notification
                 </div>
             </div>
 
             <!-- Reunited Words Stack (Completed Pairs) -->
-            <div id="solved-container" class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3">
-                <!-- Reunited word badges appear here -->
-            </div>
+            <div id="solved-container" class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3"></div>
 
             <!-- 4x4 Interactive Tile Grid (Unsolved Fragments) -->
-            <div id="grid-container" class="grid grid-cols-4 gap-2.5 sm:gap-3 my-2">
-                <!-- 16 tiles injected via JS -->
-            </div>
+            <div id="grid-container" class="grid grid-cols-4 gap-2.5 sm:gap-3 my-2"></div>
         </div>
 
         <!-- Bottom Action Controls -->
-        <div class="mt-6 pt-3 border-t border-slate-200/70 dark:border-slate-800/70">
+        <div class="mt-6 pt-3 border-t border-slate-200/80 dark:border-slate-800/80">
             <!-- Active Game Controls -->
             <div id="active-controls" class="flex items-center justify-center gap-2.5 sm:gap-3">
-                <button id="btn-shuffle" class="flex-1 sm:flex-initial px-4 py-3 rounded-xl font-bold text-sm border-2 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition-all flex items-center justify-center gap-2">
+                <button id="btn-shuffle" type="button" class="flex-1 sm:flex-initial px-4 py-3 rounded-xl font-bold text-sm border-2 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition-all flex items-center justify-center gap-2">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                         <polyline points="16 3 21 3 21 8"></polyline>
                         <line x1="4" y1="20" x2="21" y2="3"></line>
@@ -287,10 +281,10 @@
                     </svg>
                     Shuffle
                 </button>
-                <button id="btn-deselect" disabled class="flex-1 sm:flex-initial px-4 py-3 rounded-xl font-bold text-sm border-2 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 disabled:opacity-40 disabled:pointer-events-none hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition-all">
+                <button id="btn-deselect" type="button" disabled class="flex-1 sm:flex-initial px-4 py-3 rounded-xl font-bold text-sm border-2 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 disabled:opacity-40 disabled:pointer-events-none hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition-all">
                     Deselect
                 </button>
-                <button id="btn-hint" class="flex-1 sm:flex-initial px-4 py-3 rounded-xl font-bold text-sm bg-amber-500/15 text-amber-700 dark:text-amber-400 border-2 border-amber-500/30 hover:bg-amber-500/25 active:scale-95 transition-all flex items-center justify-center gap-1.5" title="Highlight one valid pair (costs 1 life)">
+                <button id="btn-hint" type="button" class="flex-1 sm:flex-initial px-4 py-3 rounded-xl font-bold text-sm bg-amber-500/15 text-amber-700 dark:text-amber-400 border-2 border-amber-500/30 hover:bg-amber-500/25 active:scale-95 transition-all flex items-center justify-center gap-1.5" title="Reunite one pair (costs 1 life)">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                         <path d="M9 18h6"></path>
                         <path d="M10 22h4"></path>
@@ -301,8 +295,8 @@
             </div>
 
             <!-- Post-Game Controls (Hidden until Win/Loss) -->
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-                <button id="btn-view-results" class="w-full sm:w-auto px-6 py-3 rounded-xl font-bold text-sm bg-sky-600 hover:bg-sky-500 text-white shadow-lg shadow-sky-600/25 active:scale-95 transition-all flex items-center justify-center gap-2">
+            <div id="endgame-controls" class="hidden flex-col sm:flex-row items-center justify-center gap-3">
+                <button id="btn-view-results" type="button" class="w-full sm:w-auto px-6 py-3 rounded-xl font-bold text-sm bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-600/25 active:scale-95 transition-all flex items-center justify-center gap-2">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                         <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
                         <polyline points="16 6 12 2 8 6"></polyline>
@@ -310,7 +304,7 @@
                     </svg>
                     Share Results
                 </button>
-                <button id="btn-next-puzzle" class="w-full sm:w-auto px-6 py-3 rounded-xl font-bold text-sm border-2 border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition-all">
+                <button id="btn-next-puzzle" type="button" class="w-full sm:w-auto px-6 py-3 rounded-xl font-bold text-sm border-2 border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition-all">
                     Play Endless Practice →
                 </button>
             </div>
@@ -324,39 +318,39 @@
         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl animate-pop-in">
             <div class="flex items-center justify-between mb-4">
                 <h2 class="text-xl font-extrabold">How to Play Reunion</h2>
-                <button data-close-modal="modal-help" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
+                <button type="button" data-close-modal="modal-help" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
                 </button>
             </div>
             <div class="space-y-3.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                <p>Reunite <strong>16 split word fragments</strong> into <strong>8 complete compound or theme words</strong>.</p>
+                <p>Reunite <strong>16 split word fragments</strong> into <strong>8 complete compound words or two-word phrases</strong>.</p>
                 <div class="bg-slate-100 dark:bg-slate-800/70 p-3.5 rounded-2xl space-y-2">
                     <div class="flex items-center gap-2">
                         <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-700 font-mono font-bold text-xs shadow-sm">SUN</span>
-                        <span class="font-bold text-sky-500">+</span>
+                        <span class="font-bold text-indigo-500">+</span>
                         <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-700 font-mono font-bold text-xs shadow-sm">FLOWER</span>
                         <span class="font-bold text-slate-400">=</span>
                         <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-mono font-bold text-xs">SUNFLOWER</span>
                     </div>
-                    <p class="text-xs text-slate-500 dark:text-slate-400">Tap any two tiles to join them. Order doesn't matter—we'll snap the prefix and suffix together automatically!</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Tap any two tiles to join them. Selection order does not matter—left and right halves snap together automatically.</p>
                 </div>
                 <ul class="list-disc pl-5 space-y-1.5">
                     <li>You have <strong>4 lives</strong> (mistakes allowed) per puzzle.</li>
-                    <li>Beware of <strong>red herrings</strong>—some fragments might look like they fit together, so use the <strong>Theme Hint</strong>!</li>
-                    <li>Create and share your own custom puzzles with friends via URL link.</li>
+                    <li>A brand-new <strong>Daily Puzzle</strong> unlocks every calendar day, plus unlimited games in <strong>Endless Practice Mode (∞)</strong>.</li>
+                    <li>Build and share your own custom puzzles with friends via URL hash link.</li>
                 </ul>
             </div>
-            <button data-close-modal="modal-help" class="mt-6 w-full py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-sm transition-colors">
-                Got it, let's play!
+            <button type="button" data-close-modal="modal-help" class="mt-6 w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm transition-colors">
+                Got it, let&rsquo;s play!
             </button>
         </div>
     </div>
 
-    <!-- 2. Results / Share Modal -->
+    <!-- 2. Results & Stats Modal -->
     <div id="modal-results" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl animate-pop-in text-center">
             <div class="flex justify-end">
-                <button data-close-modal="modal-results" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
+                <button type="button" data-close-modal="modal-results" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
                 </button>
             </div>
@@ -367,9 +361,34 @@
             <!-- Stats Row -->
             <div class="grid grid-cols-3 gap-2 mb-5">
                 <div class="bg-slate-100 dark:bg-slate-800/80 p-3 rounded-2xl">
-                    <div id="stat-played" class="text-xl font-extrabold font-mono">1</div>
+                    <div id="stat-played" class="text-xl font-extrabold font-mono">0</div>
                     <div class="text-[11px] font-semibold uppercase text-slate-500">Played</div>
-    <!-- 3. Archive / Daily Calendar Selector Modal -->
+                </div>
+                <div class="bg-slate-100 dark:bg-slate-800/80 p-3 rounded-2xl">
+                    <div id="stat-winrate" class="text-xl font-extrabold font-mono">0%</div>
+                    <div class="text-[11px] font-semibold uppercase text-slate-500">Win %</div>
+                </div>
+                <div class="bg-slate-100 dark:bg-slate-800/80 p-3 rounded-2xl">
+                    <div id="stat-streak" class="text-xl font-extrabold font-mono">0</div>
+                    <div class="text-[11px] font-semibold uppercase text-slate-500">Streak</div>
+                </div>
+            </div>
+
+            <!-- Share Grid Preview -->
+            <div id="share-section" class="mb-4">
+                <pre id="share-preview-box" class="text-left text-xs font-mono bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 p-3.5 rounded-2xl whitespace-pre-wrap select-all text-slate-700 dark:text-slate-200"></pre>
+                <button id="btn-copy-share" type="button" class="mt-3 w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm shadow-lg shadow-indigo-600/25 active:scale-95 transition-all flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    <span id="copy-share-text">Copy Result</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Daily Calendar Archive Modal -->
     <div id="modal-archive" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl animate-pop-in flex flex-col max-h-[85vh]">
             <div class="flex items-center justify-between mb-3">
@@ -377,7 +396,7 @@
                     <h2 class="text-xl font-extrabold">Daily Puzzle Calendar</h2>
                     <p class="text-xs text-slate-500 dark:text-slate-400">Every calendar date generates a unique puzzle</p>
                 </div>
-                <button data-close-modal="modal-archive" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
+                <button type="button" data-close-modal="modal-archive" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
                 </button>
             </div>
@@ -385,73 +404,51 @@
             <!-- Jump to Any Calendar Date -->
             <div class="flex items-center gap-2 mb-4 p-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800/80">
                 <input id="archive-date-picker" type="date" class="flex-1 bg-transparent text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 px-2 py-1 focus:outline-none">
-                <button id="btn-load-date" type="button" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition-colors">
+                <button id="btn-load-date" type="button" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition-colors">
                     Play Date
                 </button>
             </div>
 
             <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Recent Daily Puzzles</div>
-            <div id="archive-list" class="space-y-2.5 overflow-y-auto pr-1 flex-1">
-                <!-- Recent daily puzzles list injected via JS -->
-            </div>
+            <div id="archive-list" class="space-y-2.5 overflow-y-auto pr-1 flex-1"></div>
         </div>
     </div>
 
-    <!-- 3. Archive / Puzzle Selector Modal -->
-    <div id="modal-archive" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
-        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl animate-pop-in flex flex-col max-h-[85vh]">
-            <div class="flex items-center justify-between mb-4">
-                <div>
-                    <h2 class="text-xl font-extrabold">Puzzle Archive</h2>
-                    <p class="text-xs text-slate-500 dark:text-slate-400">Select any curated puzzle to play</p>
-                </div>
-                <button data-close-modal="modal-archive" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                </button>
-            </div>
-            <div id="archive-list" class="space-y-2.5 overflow-y-auto pr-1 flex-1">
-                <!-- Curated puzzles list injected via JS -->
-            </div>
-        </div>
-    </div>
-
-    <!-- 4. Custom Puzzle Creator Modal (URL Hash Encoding for GitHub Pages!) -->
+    <!-- 4. Custom Puzzle Creator Modal -->
     <div id="modal-create" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-lg w-full p-6 shadow-2xl animate-pop-in flex flex-col max-h-[90vh]">
             <div class="flex items-center justify-between mb-3">
                 <div>
                     <h2 class="text-xl font-extrabold">Create Custom Reunion</h2>
-                    <p class="text-xs text-slate-500 dark:text-slate-400">Generates a shareable link—no server required!</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Generates a shareable link—works anywhere!</p>
                 </div>
-                <button data-close-modal="modal-create" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
+                <button type="button" data-close-modal="modal-create" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
                 </button>
             </div>
 
             <div class="overflow-y-auto pr-1 space-y-3 flex-1">
                 <div>
-                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Theme Hint</label>
-                    <input id="custom-theme-input" type="text" maxlength="45" placeholder="e.g., Things in Space" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-sky-500">
+                    <label for="custom-theme-input" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Theme Hint</label>
+                    <input id="custom-theme-input" type="text" maxlength="45" placeholder="e.g., Things in Space" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500">
                 </div>
 
                 <div>
                     <div class="flex items-center justify-between mb-1">
-                        <label class="text-xs font-bold uppercase tracking-wider text-slate-500">8 Word Pairs (Prefix + Suffix)</label>
-                        <button id="btn-fill-sample" type="button" class="text-xs font-bold text-sky-600 dark:text-sky-400 hover:underline">Auto-fill sample</button>
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500">8 Word Pairs (Left + Right)</span>
+                        <button id="btn-fill-sample" type="button" class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline">Auto-fill sample</button>
                     </div>
-                    <div id="custom-pairs-inputs" class="space-y-2">
-                        <!-- 8 rows of prefix + suffix inputs generated via JS -->
-                    </div>
+                    <div id="custom-pairs-inputs" class="space-y-2"></div>
                 </div>
             </div>
 
             <div id="custom-error-msg" class="hidden mt-2 text-xs font-bold text-rose-500 text-center"></div>
 
             <div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row gap-2">
-                <button id="btn-play-custom" class="flex-1 py-3 rounded-xl bg-slate-800 dark:bg-slate-700 hover:bg-slate-700 dark:hover:bg-slate-600 text-white font-bold text-sm transition-colors">
+                <button id="btn-play-custom" type="button" class="flex-1 py-3 rounded-xl bg-slate-800 dark:bg-slate-700 hover:bg-slate-700 dark:hover:bg-slate-600 text-white font-bold text-sm transition-colors">
                     Play Now
                 </button>
-                <button id="btn-share-custom" class="flex-1 py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-sm shadow-lg shadow-sky-600/20 transition-colors flex items-center justify-center gap-2">
+                <button id="btn-share-custom" type="button" class="flex-1 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm shadow-lg shadow-indigo-600/20 transition-colors flex items-center justify-center gap-2">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                         <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
                         <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
@@ -464,95 +461,211 @@
 
     <!-- ================= GAME LOGIC ================= -->
     <script>
-        /**
-         * REUNION — Infinite Daily & Practice Word Fragment Puzzle Engine
-         * Architecture:
-         * 1. Expanded Compound Word Bank (128+ curated compound pairs across 8 rich themes)
-         * 2. Deterministic Date-Seeded PRNG (Mulberry32) keyed to YYYY-MM-DD so every calendar day
-         *    generates a brand-new, collision-free 8-pair puzzle across years without repeating.
-         * 3. Daily Calendar Archive + Endless Random Practice Mode + URL Hash Custom Puzzles.
-         */
+        "use strict";
 
-        // --- 1. EXPANDED COMPOUND WORD BANK (128 PAIRS / 256 FRAGMENTS) ---
+        // --- 1. EXPANDED COMPOUND WORD & PHRASE BANK (144 PAIRS ACROSS 9 THEMES) ---
         const WORD_THEMES = [
             {
                 name: "Nature & Weather",
                 pairs: [
-                    ["SUN", "FLOWER"], ["STAR", "LIGHT"], ["MOON", "BEAM"], ["FIRE", "FLY"],
-                    ["RAIN", "BOW"], ["SNOW", "FLAKE"], ["WATER", "FALL"], ["EARTH", "QUAKE"],
-                    ["THUNDER", "STORM"], ["WIND", "MILL"], ["SAND", "STONE"], ["WILD", "LIFE"],
-                    ["EVER", "GREEN"], ["SEA", "SHELL"], ["RIVER", "BANK"], ["CLOUD", "BURST"]
+                    ["SUN", "FLOWER", "Yellow bloom that tracks the sun"],
+                    ["STAR", "LIGHT", "Illumination from distant suns"],
+                    ["MOON", "BEAM", "Ray of silvery night illumination"],
+                    ["FIRE", "FLY", "Bioluminescent summer beetle"],
+                    ["RAIN", "BOW", "Colorful arc after a storm"],
+                    ["SNOW", "FLAKE", "Unique ice crystal falling from clouds"],
+                    ["WATER", "FALL", "River plunging over a rocky cliff"],
+                    ["EARTH", "QUAKE", "Sudden shaking of the ground"],
+                    ["THUNDER", "STORM", "Heavy rain with lightning and booms"],
+                    ["WIND", "MILL", "Tower with blades turned by breezes"],
+                    ["SAND", "STONE", "Sedimentary rock made of grains"],
+                    ["WILD", "LIFE", "Undomesticated animals in nature"],
+                    ["EVER", "GREEN", "Tree that keeps its needles all year"],
+                    ["SEA", "SHELL", "Hard protective casing washed ashore"],
+                    ["RIVER", "BANK", "Sloping land alongside flowing water"],
+                    ["CLOUD", "BURST", "Sudden torrential downpour"]
                 ]
             },
             {
-                name: "Around the House",
+                name: "Home & Objects",
                 pairs: [
-                    ["BOOK", "SHELF"], ["DOOR", "BELL"], ["ARM", "CHAIR"], ["BED", "ROOM"],
-                    ["KEY", "HOLE"], ["LAMP", "SHADE"], ["TABLE", "SPOON"], ["WALL", "PAPER"],
-                    ["STAIR", "CASE"], ["FIRE", "PLACE"], ["MAIL", "BOX"], ["WINDOW", "SILL"],
-                    ["BATH", "ROBE"], ["CANDLE", "STICK"], ["DOOR", "MAT"], ["HOUSE", "HOLD"]
+                    ["BOOK", "MARK", "Strip placed between pages to save a spot"],
+                    ["DOOR", "BELL", "Chime rung by visitors at an entrance"],
+                    ["ARM", "CHAIR", "Cushioned seat with side supports"],
+                    ["BED", "ROOM", "Private sleeping quarters in a home"],
+                    ["KEY", "HOLE", "Opening in a lock where a key turns"],
+                    ["LAMP", "SHADE", "Cover that diffuses light from a bulb"],
+                    ["TABLE", "SPOON", "Large utensil for serving or measuring"],
+                    ["WALL", "PAPER", "Decorative patterned sheet for interiors"],
+                    ["STAIR", "CASE", "Flight of steps connecting floors"],
+                    ["FIRE", "PLACE", "Hearth built for an indoor wood fire"],
+                    ["MAIL", "BOX", "Receptacle for incoming letters"],
+                    ["WINDOW", "SILL", "Horizontal ledge beneath a pane"],
+                    ["BATH", "ROBE", "Cozy towel-like wrap worn after showering"],
+                    ["CANDLE", "STICK", "Holder for a tapered wax light"],
+                    ["DOOR", "MAT", "Rug for wiping shoes at the threshold"],
+                    ["HOUSE", "HOLD", "Everyone living together under one roof"]
                 ]
             },
             {
-                name: "Kitchen & Cravings",
+                name: "Food & Kitchen",
                 pairs: [
-                    ["PAN", "CAKE"], ["PINE", "APPLE"], ["STRAW", "BERRY"], ["POP", "CORN"],
-                    ["BUTTER", "MILK"], ["GINGER", "BREAD"], ["PEPPER", "MINT"], ["HONEY", "COMB"],
-                    ["WATER", "MELON"], ["CUP", "CAKE"], ["OAT", "MEAL"], ["CHEESE", "BURGER"],
-                    ["GRAPE", "FRUIT"], ["PAN", "TRY"], ["BREAK", "FAST"], ["SAUCE", "PAN"]
+                    ["ICE", "CREAM", "Frozen sweet dairy dessert"],
+                    ["PAN", "CAKE", "Griddle-cooked breakfast flatbread"],
+                    ["PINE", "APPLE", "Spiky tropical fruit with sweet yellow flesh"],
+                    ["STRAW", "BERRY", "Red summer fruit dotted with tiny seeds"],
+                    ["POP", "CORN", "Puffed movie-theater kernel snack"],
+                    ["BUTTER", "MILK", "Tangy liquid used in fluffy biscuits"],
+                    ["GINGER", "BREAD", "Spiced cookie baked into festive shapes"],
+                    ["PEPPER", "MINT", "Cool aromatic herb used in candy canes"],
+                    ["HONEY", "COMB", "Hexagonal beeswax structure"],
+                    ["WATER", "MELON", "Large green-rinded summer picnic fruit"],
+                    ["CUP", "CAKE", "Individual frosted treat baked in a liner"],
+                    ["OAT", "MEAL", "Warm breakfast porridge made from grains"],
+                    ["CHEESE", "BURGER", "Grilled patty topped with melted cheddar"],
+                    ["GRAPE", "FRUIT", "Tart citrus breakfast half"],
+                    ["BREAK", "FAST", "First meal of the morning"],
+                    ["SAUCE", "PAN", "Deep stovetop pot with a long handle"]
                 ]
             },
             {
-                name: "Travel & Exploration",
+                name: "Time & Travel",
                 pairs: [
-                    ["AIR", "PORT"], ["PASS", "WORD"], ["RAIL", "ROAD"], ["SHIP", "WRECK"],
-                    ["FOOT", "PRINT"], ["BACK", "PACK"], ["COM", "PASS"], ["LAND", "MARK"],
-                    ["HIGH", "WAY"], ["CROSS", "ROAD"], ["RUN", "WAY"], ["SKY", "LINE"],
-                    ["LIGHT", "HOUSE"], ["PATH", "WAY"], ["SUIT", "CASE"], ["BOARD", "WALK"]
+                    ["AIR", "PORT", "Terminal where flights depart and arrive"],
+                    ["PASS", "PORT", "Official booklet for international travel"],
+                    ["RAIL", "ROAD", "Steel tracks built for locomotives"],
+                    ["SHIP", "WRECK", "Sunken or stranded vessel remains"],
+                    ["FOOT", "PRINT", "Impression left behind by a shoe or sole"],
+                    ["BACK", "PACK", "Bag carried with two shoulder straps"],
+                    ["LAND", "MARK", "Recognizable monument or geographic feature"],
+                    ["HIGH", "WAY", "Major multi-lane road between cities"],
+                    ["CROSS", "ROAD", "Intersection where two routes meet"],
+                    ["RUN", "WAY", "Paved strip where airplanes take off"],
+                    ["SKY", "LINE", "City silhouette against the horizon"],
+                    ["LIGHT", "HOUSE", "Coastal tower guiding ships at night"],
+                    ["SUIT", "CASE", "Rectangular luggage for packed clothes"],
+                    ["BOARD", "WALK", "Wooden promenade along a beach"],
+                    ["TIME", "ZONE", "Region observing a uniform standard clock"],
+                    ["JET", "LAG", "Fatigue from crossing meridians rapidly"]
                 ]
             },
             {
-                name: "Head to Toe",
+                name: "Body & Clothing",
                 pairs: [
-                    ["HEAD", "PHONES"], ["HAND", "SHAKE"], ["HEART", "BEAT"], ["BRAIN", "STORM"],
-                    ["EYE", "BROW"], ["FINGER", "NAIL"], ["TOOTH", "BRUSH"], ["BACK", "BONE"],
-                    ["EAR", "RING"], ["FOOT", "BALL"], ["NECK", "LACE"], ["WRIST", "WATCH"],
-                    ["HAIR", "CUT"], ["LIP", "STICK"], ["JAW", "LINE"], ["THUMB", "NAIL"]
+                    ["HEAD", "PHONES", "Audio gear worn over the ears"],
+                    ["HAND", "SHAKE", "Greeting clasp between two people"],
+                    ["HEART", "BEAT", "Rhythmic pulse of blood circulation"],
+                    ["EYE", "BROW", "Arch of hair above the eye socket"],
+                    ["FINGER", "NAIL", "Hard keratin plate at a fingertip"],
+                    ["TOOTH", "BRUSH", "Bristled tool for dental hygiene"],
+                    ["BACK", "BONE", "Spinal column supporting the torso"],
+                    ["EAR", "RING", "Jewelry worn on the lobe"],
+                    ["FOOT", "BALL", "Pigskin or soccer sphere kicked on a field"],
+                    ["NECK", "LACE", "Ornamental chain worn around the collar"],
+                    ["WRIST", "WATCH", "Timepiece strapped to the forearm"],
+                    ["HAIR", "CUT", "Trim or style at a salon or barber"],
+                    ["LIP", "STICK", "Tube of cosmetic color"],
+                    ["RAIN", "COAT", "Waterproof outer jacket"],
+                    ["SHOE", "LACE", "Cord threaded through eyelets to tie"],
+                    ["SUN", "GLASSES", "Tinted lenses protecting eyes from glare"]
                 ]
             },
             {
-                name: "Tech & Digital Age",
+                name: "Space & Sky",
                 pairs: [
-                    ["KEY", "BOARD"], ["NET", "WORK"], ["SOFT", "WARE"], ["FIRE", "WALL"],
-                    ["DATA", "BASE"], ["PASS", "CODE"], ["WEB", "SITE"], ["DOWN", "LOAD"],
-                    ["LAP", "TOP"], ["SCREEN", "SHOT"], ["HARD", "DRIVE"], ["BLUE", "TOOTH"],
-                    ["SMART", "PHONE"], ["BROAD", "BAND"], ["USER", "NAME"], ["MAIN", "FRAME"]
+                    ["SPACE", "SHIP", "Vessel engineered for cosmic voyages"],
+                    ["BLACK", "HOLE", "Region of spacetime with inescapable gravity"],
+                    ["STAR", "DUST", "Cosmic powder forged inside ancient suns"],
+                    ["ASTEROID", "BELT", "Rocky ring orbiting between Mars and Jupiter"],
+                    ["SOLAR", "FLARE", "Sudden magnetic eruption on the sun"],
+                    ["MOON", "WALK", "Iconic lunar stroll or sliding dance step"],
+                    ["LIGHT", "YEAR", "Distance a photon travels in twelve months"],
+                    ["COSMIC", "RAY", "High-energy particle streaming through space"],
+                    ["SUN", "SPOT", "Darker, cooler magnetic patch on the sun"],
+                    ["STAR", "GAZER", "Astronomer or dreamer watching the night sky"],
+                    ["SKY", "DIVE", "Parachute jump from high altitude"],
+                    ["AIR", "CRAFT", "Any vehicle capable of atmospheric flight"],
+                    ["CLOUD", "NINE", "State of blissful euphoria"],
+                    ["NORTH", "STAR", "Polaris, the steady navigational beacon"],
+                    ["SHOOTING", "STAR", "Bright meteor streaking across the dark"],
+                    ["ORBIT", "PATH", "Curved trajectory around a planet"]
                 ]
             },
             {
-                name: "Time, Games & Action",
+                name: "Water & Ocean",
                 pairs: [
-                    ["DAY", "DREAM"], ["NIGHT", "MARE"], ["TIME", "LINE"], ["COUNT", "DOWN"],
-                    ["CHECK", "MATE"], ["SCORE", "BOARD"], ["PLAY", "GROUND"], ["STAGE", "COACH"],
-                    ["SPOT", "LIGHT"], ["SHOW", "DOWN"], ["COME", "BACK"], ["BREAK", "THROUGH"],
-                    ["UNDER", "GROUND"], ["OVER", "LOOK"], ["OUT", "SIDE"], ["FLASH", "BACK"]
+                    ["SEA", "HORSE", "Tiny upright-swimming marine fish"],
+                    ["JELLY", "FISH", "Translucent stinging ocean drifter"],
+                    ["STAR", "FISH", "Five-armed echinoderm on the seabed"],
+                    ["SWORDFISH", "BOAT", "Vessel outfitted for deep-sea angling"],
+                    ["SUB", "MARINE", "Underwater naval vessel"],
+                    ["LIFE", "GUARD", "Rescuer watching over swimmers"],
+                    ["DRIFT", "WOOD", "Timber smoothed by waves and washed ashore"],
+                    ["TIDE", "POOL", "Rocky pocket of seawater left at low tide"],
+                    ["RIP", "TIDE", "Strong seaward current near the surf"],
+                    ["SAIL", "BOAT", "Wind-propelled watercraft with canvas"],
+                    ["ANCHOR", "AGE", "Harbor area where ships drop moorings"],
+                    ["CORAL", "REEF", "Vibrant underwater limestone ecosystem"],
+                    ["WHIRL", "POOL", "Swirling vortex in a river or sea"],
+                    ["STEAM", "BOAT", "Paddle-wheeled river vessel"],
+                    ["DEEP", "SEA", "Abyssal ocean zone far below sunlight"],
+                    ["SURF", "BOARD", "Buoyant plank used for riding waves"]
                 ]
             },
             {
-                name: "Space & Science",
+                name: "Animals & Wildlife",
                 pairs: [
-                    ["SPACE", "SHIP"], ["BLACK", "HOLE"], ["STAR", "DUST"], ["ASTEROID", "BELT"],
-                    ["SOLAR", "FLARE"], ["MOON", "WALK"], ["LIGHT", "YEAR"], ["COSMIC", "RAY"],
-                    ["WAVE", "LENGTH"], ["GRAVITY", "WELL"], ["SUN", "SPOT"], ["SKY", "WARD"],
-                    ["AIR", "CRAFT"], ["SOUND", "WAVE"], ["FORCE", "FIELD"], ["STAR", "GAZER"]
+                    ["BUTTER", "FLY", "Colorfully winged pollinator"],
+                    ["DRAGON", "FLY", "Iridescent pond insect with four wings"],
+                    ["LADY", "BUG", "Spotted red garden beetle"],
+                    ["HONEY", "BEE", "Hive-dwelling nectar collector"],
+                    ["HUMMING", "BIRD", "Tiny hovering avian with rapid wings"],
+                    ["WOOD", "PECKER", "Bird that drums into tree bark"],
+                    ["RATTLE", "SNAKE", "Pit viper with a buzzing tail"],
+                    ["HEDGE", "HOG", "Spiny nocturnal mammal that curls into a ball"],
+                    ["BULL", "FROG", "Large pond amphibian with a deep croak"],
+                    ["SHEEP", "DOG", "Alert canine trained to herd flocks"],
+                    ["SILK", "WORM", "Caterpillar that spins fine cocoons"],
+                    ["MOUNTAIN", "LION", "Stealthy cougar of the Americas"],
+                    ["POLAR", "BEAR", "White-furred Arctic apex predator"],
+                    ["GREY", "HOUND", "Sleek, fast racing canine"],
+                    ["BLUE", "BIRD", "Songbird symbol of happiness"],
+                    ["FOX", "HOUND", "Scent-tracking hunting dog"]
+                ]
+            },
+            {
+                name: "Tech & Wordplay",
+                pairs: [
+                    ["KEY", "BOARD", "Typing panel of letters and symbols"],
+                    ["NET", "WORK", "Interconnected web of computers or peers"],
+                    ["SOFT", "WARE", "Programs and operating code on a device"],
+                    ["FIRE", "WALL", "Digital barrier blocking unauthorized traffic"],
+                    ["DATA", "BASE", "Structured collection of stored records"],
+                    ["PASS", "WORD", "Secret string authenticating a login"],
+                    ["WEB", "SITE", "Collection of pages hosted at a domain"],
+                    ["DOWN", "LOAD", "Transfer files from a server to your device"],
+                    ["LAP", "TOP", "Portable folding personal computer"],
+                    ["SCREEN", "SHOT", "Captured image of a display"],
+                    ["HARD", "DRIVE", "Non-volatile storage component"],
+                    ["BLUE", "TOOTH", "Short-range wireless pairing standard"],
+                    ["SMART", "PHONE", "Pocket touchscreen computer and dialer"],
+                    ["USER", "NAME", "Unique handle identifying an account"],
+                    ["DAY", "DREAM", "Pleasant waking reverie"],
+                    ["NIGHT", "MARE", "Frightening sleep vision"]
                 ]
             }
         ];
 
-        // Epoch: Jan 1, 2026 (used to compute sequential Daily Puzzle #)
+        // Epoch: Jan 1, 2026 (computes sequential Daily Puzzle #)
         const EPOCH_UTC_MS = Date.UTC(2026, 0, 1);
 
-        // --- DETERMINISTIC SEEDED PRNG (Mulberry32 + FNV-1a Hash) ---
+        // Versioned localStorage keys so stale data from older versions never crashes startup
+        const STORAGE_KEY_STATS = "reunion_stats_v3";
+        const STORAGE_KEY_THEME = "reunion_theme_v3";
+        const STORAGE_KEY_SOUND = "reunion_sound_v3";
+        const STORAGE_KEY_HELP  = "reunion_seen_help_v3";
+
+        // --- 2. DETERMINISTIC SEEDED PRNG (Mulberry32 + FNV-1a Hash) ---
         function hashStringToSeed(str) {
             let h = 2166136261 >>> 0;
             for (let i = 0; i < str.length; i++) {
@@ -562,147 +675,173 @@
             return h >>> 0;
         }
 
-        function createSeededRandom(seed) {
+        function mulberry32(seed) {
             let a = seed >>> 0;
-            return function() {
+            return function () {
                 a |= 0;
-                a = a + 0x6D2B79F5 | 0;
-                let t = Math.imul(a ^ a >>> 15, 1 | a);
-                t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
-                return ((t ^ t >>> 14) >>> 0) / 4294967296;
+                a = (a + 0x6D2B79F5) | 0;
+                let t = Math.imul(a ^ (a >>> 15), 1 | a);
+                t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+                return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
             };
         }
 
         function seededShuffle(array, rng) {
-            const copy = [...array];
+            const copy = array.slice();
             for (let i = copy.length - 1; i > 0; i--) {
                 const j = Math.floor(rng() * (i + 1));
-                [copy[i], copy[j]] = [copy[j], copy[i]];
+                const tmp = copy[i];
+                copy[i] = copy[j];
+                copy[j] = tmp;
             }
             return copy;
         }
 
-        function getLocalDateString(dateObj = new Date()) {
-            const y = dateObj.getFullYear();
-            const m = String(dateObj.getMonth() + 1).padStart(2, '0');
-            const d = String(dateObj.getDate()).padStart(2, '0');
-            return `${y}-${m}-${d}`;
+        function getLocalDateString(dateObj) {
+            const dObj = dateObj || new Date();
+            const y = dObj.getFullYear();
+            const m = String(dObj.getMonth() + 1).padStart(2, "0");
+            const d = String(dObj.getDate()).padStart(2, "0");
+            return y + "-" + m + "-" + d;
         }
 
         function getPuzzleNumberForDate(dateStr) {
-            const [y, m, d] = dateStr.split('-').map(Number);
-            const targetUtc = Date.UTC(y, m - 1, d);
+            const parts = dateStr.split("-").map(Number);
+            if (parts.length !== 3 || parts.some(isNaN)) return 1;
+            const targetUtc = Date.UTC(parts[0], parts[1] - 1, parts[2]);
             const diffDays = Math.floor((targetUtc - EPOCH_UTC_MS) / 86400000);
-            return diffDays >= 0 ? diffDays + 1 : Math.abs(diffDays);
+            return diffDays >= 0 ? diffDays + 1 : Math.abs(diffDays) + 1;
         }
 
         /**
          * Generates a guaranteed-unique, collision-free 8-pair puzzle for any dateStr (YYYY-MM-DD)
-         * or custom seed string. Ensures all 16 fragments are distinct so there are no duplicate tiles.
+         * or practice seed. Enforces unique left AND right halves across all 16 tiles using a
+         * strictly bounded scan so it can never hang or infinite-loop.
          */
-        function generatePuzzleForSeed(seedKey, displayTitle, isDaily = true) {
-            const rng = createSeededRandom(hashStringToSeed(`reunion-v2-${seedKey}`));
-
-            // Decide between a focused single-theme puzzle (60% of days) or a dual-theme mashup (40% of days)
-            const isDualTheme = rng() < 0.4;
+        function generatePuzzleForSeed(seedKey, displayTitle, isDaily) {
+            const rng = mulberry32(hashStringToSeed("reunion-v3-" + seedKey));
+            const isDualTheme = rng() < 0.45;
             const shuffledThemes = seededShuffle(WORD_THEMES, rng);
 
             let themeLabel = "";
-            let candidatePool = [];
+            let primaryPool = [];
 
             if (!isDualTheme) {
                 const chosenTheme = shuffledThemes[0];
                 themeLabel = chosenTheme.name;
-                candidatePool = seededShuffle(chosenTheme.pairs, rng);
+                primaryPool = seededShuffle(chosenTheme.pairs, rng).map(function (p) {
+                    return { left: p[0], right: p[1], clue: p[2] || "", themeName: chosenTheme.name };
+                });
             } else {
                 const t1 = shuffledThemes[0];
                 const t2 = shuffledThemes[1];
-                themeLabel = `${t1.name} & ${t2.name}`;
-                const p1 = seededShuffle(t1.pairs, rng).slice(0, 6);
-                const p2 = seededShuffle(t2.pairs, rng).slice(0, 6);
-                candidatePool = seededShuffle([...p1, ...p2], rng);
+                themeLabel = t1.name + " & " + t2.name;
+                const p1 = seededShuffle(t1.pairs, rng).slice(0, 7).map(function (p) {
+                    return { left: p[0], right: p[1], clue: p[2] || "", themeName: t1.name };
+                });
+                const p2 = seededShuffle(t2.pairs, rng).slice(0, 7).map(function (p) {
+                    return { left: p[0], right: p[1], clue: p[2] || "", themeName: t2.name };
+                });
+                primaryPool = seededShuffle(p1.concat(p2), rng);
             }
 
-            // Pick 8 pairs ensuring no duplicate fragment strings appear on the 4x4 board
+            // Global fallback pool in case any left/right collision reduces primaryPool below 8
+            const globalPool = seededShuffle(
+                WORD_THEMES.reduce(function (acc, t) {
+                    return acc.concat(t.pairs.map(function (p) {
+                        return { left: p[0], right: p[1], clue: p[2] || "", themeName: t.name };
+                    }));
+                }, []),
+                rng
+            );
+
+            const fullCandidateList = primaryPool.concat(globalPool);
             const selectedPairs = [];
-            const usedFragments = new Set();
+            const usedLefts = new Set();
+            const usedRights = new Set();
+            const usedAny = new Set();
 
-            for (const pair of candidatePool) {
-                const [left, right] = pair;
-                if (!usedFragments.has(left) && !usedFragments.has(right) && left !== right) {
-                    selectedPairs.push([left, right]);
-                    usedFragments.add(left);
-                    usedFragments.add(right);
+            // Bounded single pass over finite candidate list
+            const maxIterations = Math.min(fullCandidateList.length, 300);
+            for (let i = 0; i < maxIterations; i++) {
+                if (selectedPairs.length >= 8) break;
+                const item = fullCandidateList[i];
+                const L = String(item.left).toUpperCase();
+                const R = String(item.right).toUpperCase();
+                if (!L || !R || L === R) continue;
+                if (usedLefts.has(L) || usedRights.has(R) || usedAny.has(L) || usedAny.has(R)) {
+                    continue;
                 }
-                if (selectedPairs.length === 8) break;
-            }
-
-            // Fallback fill from global pool if needed
-            if (selectedPairs.length < 8) {
-                const allPairs = seededShuffle(WORD_THEMES.flatMap(t => t.pairs), rng);
-                for (const pair of allPairs) {
-                    const [left, right] = pair;
-                    if (!usedFragments.has(left) && !usedFragments.has(right) && left !== right) {
-                        selectedPairs.push([left, right]);
-                        usedFragments.add(left);
-                        usedFragments.add(right);
-                    }
-                    if (selectedPairs.length === 8) break;
-                }
+                usedLefts.add(L);
+                usedRights.add(R);
+                usedAny.add(L);
+                usedAny.add(R);
+                selectedPairs.push({
+                    left: L,
+                    right: R,
+                    clue: item.clue,
+                    themeName: item.themeName
+                });
             }
 
             return {
-                id: isDaily ? `daily-${seedKey}` : `practice-${seedKey}`,
+                id: isDaily ? "daily-" + seedKey : "practice-" + seedKey,
                 title: displayTitle,
                 theme: themeLabel,
                 pairs: selectedPairs,
                 dateStr: isDaily ? seedKey : null,
-                isPractice: !isDaily
+                isPractice: !isDaily,
+                isCustom: false
             };
         }
 
-        function getDailyPuzzle(dateStr = getLocalDateString()) {
-            const num = getPuzzleNumberForDate(dateStr);
-            const [y, m, d] = dateStr.split('-').map(Number);
-            const formattedDate = new Date(y, m - 1, d).toLocaleDateString(undefined, {
-                month: 'short',
-                day: 'numeric',
-                year: 'numeric'
+        function getDailyPuzzle(dateStr) {
+            const validDate = dateStr || getLocalDateString();
+            const num = getPuzzleNumberForDate(validDate);
+            const parts = validDate.split("-").map(Number);
+            const dObj = new Date(parts[0], parts[1] - 1, parts[2]);
+            const formattedDate = dObj.toLocaleDateString(undefined, {
+                month: "short",
+                day: "numeric",
+                year: "numeric"
             });
-            return generatePuzzleForSeed(dateStr, `Daily #${num} · ${formattedDate}`, true);
+            return generatePuzzleForSeed(validDate, "Daily #" + num + " · " + formattedDate, true);
         }
-        ];
 
-        // Pastel-to-Vibrant Badge Colors for Reunited Words
         const SOLVED_BADGE_STYLES = [
-            "bg-sky-500/15 border-sky-500/30 text-sky-800 dark:text-sky-200",
-            "bg-emerald-500/15 border-emerald-500/30 text-emerald-800 dark:text-emerald-200",
-            "bg-amber-500/15 border-amber-500/30 text-amber-800 dark:text-amber-200",
-            "bg-purple-500/15 border-purple-500/30 text-purple-800 dark:text-purple-200",
-            "bg-rose-500/15 border-rose-500/30 text-rose-800 dark:text-rose-200",
-            "bg-indigo-500/15 border-indigo-500/30 text-indigo-800 dark:text-indigo-200",
-            "bg-teal-500/15 border-teal-500/30 text-teal-800 dark:text-teal-200",
-            "bg-orange-500/15 border-orange-500/30 text-orange-800 dark:text-orange-200"
+            "bg-indigo-500/15 border-indigo-500/30 text-indigo-900 dark:text-indigo-200",
+            "bg-emerald-500/15 border-emerald-500/30 text-emerald-900 dark:text-emerald-200",
+            "bg-amber-500/15 border-amber-500/30 text-amber-900 dark:text-amber-200",
+            "bg-sky-500/15 border-sky-500/30 text-sky-900 dark:text-sky-200",
+            "bg-rose-500/15 border-rose-500/30 text-rose-900 dark:text-rose-200",
+            "bg-violet-500/15 border-violet-500/30 text-violet-900 dark:text-violet-200",
+            "bg-teal-500/15 border-teal-500/30 text-teal-900 dark:text-teal-200",
+            "bg-orange-500/15 border-orange-500/30 text-orange-900 dark:text-orange-200"
         ];
 
-        // --- 2. SOUND EFFECTS ENGINE (Web Audio API) ---
+        // --- 3. SOUND EFFECTS ENGINE (Web Audio API) ---
         class SoundFX {
             constructor() {
-                this.enabled = localStorage.getItem('reunion_sound') !== 'false';
+                this.enabled = true;
+                try {
+                    this.enabled = localStorage.getItem(STORAGE_KEY_SOUND) !== "false";
+                } catch (e) {
+                    this.enabled = true;
+                }
                 this.ctx = null;
             }
 
             init() {
                 if (!this.ctx) {
-                    const AudioContext = window.AudioContext || window.webkitAudioContext;
-                    if (AudioContext) this.ctx = new AudioContext();
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (AudioCtx) this.ctx = new AudioCtx();
                 }
-                if (this.ctx && this.ctx.state === 'suspended') {
+                if (this.ctx && this.ctx.state === "suspended") {
                     this.ctx.resume();
                 }
             }
 
-            playTone(freq, type, duration, delay = 0, gainVal = 0.12) {
+            playTone(freq, type, duration, delay, gainVal) {
                 if (!this.enabled) return;
                 try {
                     this.init();
@@ -710,110 +849,128 @@
                     const osc = this.ctx.createOscillator();
                     const gain = this.ctx.createGain();
                     osc.type = type;
-                    osc.frequency.setValueAtTime(freq, this.ctx.currentTime + delay);
-                    gain.gain.setValueAtTime(gainVal, this.ctx.currentTime + delay);
-                    gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + delay + duration);
+                    osc.frequency.setValueAtTime(freq, this.ctx.currentTime + (delay || 0));
+                    gain.gain.setValueAtTime(gainVal || 0.12, this.ctx.currentTime + (delay || 0));
+                    gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + (delay || 0) + duration);
                     osc.connect(gain);
                     gain.connect(this.ctx.destination);
-                    osc.start(this.ctx.currentTime + delay);
-                    osc.stop(this.ctx.currentTime + delay + duration);
+                    osc.start(this.ctx.currentTime + (delay || 0));
+                    osc.stop(this.ctx.currentTime + (delay || 0) + duration);
                 } catch (e) {
-                    // Fail silently if audio context blocked
+                    // Ignore audio restrictions
                 }
             }
 
-            select() { this.playTone(520, 'sine', 0.08, 0, 0.08); }
-            deselect() { this.playTone(380, 'sine', 0.07, 0, 0.06); }
+            select() { this.playTone(520, "sine", 0.08, 0, 0.08); }
+            deselect() { this.playTone(380, "sine", 0.07, 0, 0.06); }
             match() {
-                this.playTone(523.25, 'triangle', 0.16, 0, 0.14);    // C5
-                this.playTone(659.25, 'triangle', 0.22, 0.08, 0.14); // E5
+                this.playTone(523.25, "triangle", 0.16, 0, 0.14);
+                this.playTone(659.25, "triangle", 0.22, 0.08, 0.14);
             }
             error() {
-                this.playTone(180, 'sawtooth', 0.18, 0, 0.1);
-                this.playTone(150, 'sawtooth', 0.22, 0.1, 0.1);
+                this.playTone(180, "sawtooth", 0.18, 0, 0.1);
+                this.playTone(150, "sawtooth", 0.22, 0.1, 0.1);
             }
             win() {
                 const notes = [523.25, 659.25, 783.99, 1046.50];
-                notes.forEach((n, idx) => this.playTone(n, 'triangle', 0.28, idx * 0.09, 0.15));
+                notes.forEach((n, idx) => this.playTone(n, "triangle", 0.28, idx * 0.09, 0.15));
             }
         }
 
         const sfx = new SoundFX();
 
-        // --- 3. GAME STATE & STORAGE ---
+        // --- 4. GAME STATE & SAFE STORAGE ---
         const MAX_LIVES = 4;
-        let state = {
+        const state = {
             puzzle: null,
-            tiles: [],          // { id, text, pairId, side: 'left'|'right', solved: false }
-            selectedIds: [],    // max 2 tile IDs
-            solvedPairs: [],    // array of { pairId, left, right, colorClass }
+            tiles: [],
+            selectedIds: [],
+            solvedPairs: [],
             lives: MAX_LIVES,
-            history: [],        // emoji sequence: '🟩' for match, '🟥' for mistake, '💡' for hint
+            history: [],
             isGameOver: false,
             isWon: false,
-            isLocked: false     // prevents clicking during animations
+            isLocked: false
         };
 
-        // Persistent Stats
+        function getDefaultStats() {
+            return { played: 0, won: 0, streak: 0, completedIds: [] };
+        }
+
         function getStats() {
             try {
-                return JSON.parse(localStorage.getItem('reunion_stats')) || {
-                    played: 0,
-                    won: 0,
-                    streak: 0,
-                    completedIds: []
+                const raw = localStorage.getItem(STORAGE_KEY_STATS);
+                if (!raw) return getDefaultStats();
+                const parsed = JSON.parse(raw);
+                if (!parsed || typeof parsed !== "object") return getDefaultStats();
+                return {
+                    played: Number(parsed.played) || 0,
+                    won: Number(parsed.won) || 0,
+                    streak: Number(parsed.streak) || 0,
+                    completedIds: Array.isArray(parsed.completedIds) ? parsed.completedIds : []
                 };
-            } catch {
-                return { played: 0, won: 0, streak: 0, completedIds: [] };
+            } catch (e) {
+                return getDefaultStats();
             }
         }
 
         function saveStats(stats) {
             try {
-                localStorage.setItem('reunion_stats', JSON.stringify(stats));
-            } catch (e) {}
+                localStorage.setItem(STORAGE_KEY_STATS, JSON.stringify(stats));
+            } catch (e) {
+                // Ignore storage quota errors
+            }
         }
 
-        // --- 4. URL HASH CUSTOM PUZZLE ENCODING/DECODING ---
+        // --- 5. URL HASH CUSTOM PUZZLE ENCODING/DECODING ---
         function encodeCustomPuzzle(theme, pairs) {
             const payload = JSON.stringify({ t: theme, p: pairs });
-            // UTF-8 safe Base64
             return btoa(encodeURIComponent(payload));
         }
 
         function decodeCustomPuzzle(hashStr) {
             try {
-                const clean = hashStr.replace(/^#custom=/, '');
+                const clean = hashStr.replace(/^#custom=/, "");
                 const jsonStr = decodeURIComponent(atob(clean));
                 const data = JSON.parse(jsonStr);
-                if (!data.t || !Array.isArray(data.p) || data.p.length !== 8) return null;
+                if (!data || !data.t || !Array.isArray(data.p) || data.p.length !== 8) return null;
+                const normalizedPairs = data.p.map(function (pair) {
+                    if (!Array.isArray(pair) || pair.length < 2) return null;
+                    const L = String(pair[0]).trim().toUpperCase().slice(0, 14);
+                    const R = String(pair[1]).trim().toUpperCase().slice(0, 14);
+                    if (!L || !R) return null;
+                    return { left: L, right: R, clue: "Custom pair", themeName: String(data.t) };
+                });
+                if (normalizedPairs.some(function (x) { return x === null; })) return null;
                 return {
-                    id: 'custom-' + clean.slice(0, 10),
-                    title: 'Custom Puzzle',
+                    id: "custom-" + clean.slice(0, 10),
+                    title: "Custom Puzzle",
                     theme: String(data.t).slice(0, 60),
-                    pairs: data.p.map(pair => [
-                        String(pair[0]).trim().toUpperCase().slice(0, 12),
-                        String(pair[1]).trim().toUpperCase().slice(0, 12)
-                    ]),
-                    isCustom: true
+                    pairs: normalizedPairs,
+                    isCustom: true,
+                    isPractice: false
                 };
             } catch (e) {
                 return null;
             }
         }
 
-        // --- 5. INITIALIZATION & PUZZLE LOADING ---
+        // --- 6. PUZZLE LOADING & SHUFFLE ---
         function shuffleArray(arr) {
-            const copy = [...arr];
+            const copy = arr.slice();
             for (let i = copy.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
-                [copy[i], copy[j]] = [copy[j], copy[i]];
+                const tmp = copy[i];
+                copy[i] = copy[j];
+                copy[j] = tmp;
             }
             return copy;
         }
 
-        function loadPuzzle(puzzleObj, index = 0) {
         function loadPuzzle(puzzleObj) {
+            if (!puzzleObj || !Array.isArray(puzzleObj.pairs) || puzzleObj.pairs.length === 0) {
+                throw new Error("Invalid puzzle payload");
+            }
             state.puzzle = puzzleObj;
             state.selectedIds = [];
             state.solvedPairs = [];
@@ -823,21 +980,22 @@
             state.isWon = false;
             state.isLocked = false;
 
-            // Create 16 tile objects from the 8 pairs
             const rawTiles = [];
-            puzzleObj.pairs.forEach((pair, pairIdx) => {
+            puzzleObj.pairs.forEach(function (pair, pairIdx) {
                 rawTiles.push({
-                    id: `t-${pairIdx}-L`,
-                    text: pair[0].toUpperCase(),
+                    id: "t-" + pairIdx + "-L",
+                    text: pair.left.toUpperCase(),
                     pairId: pairIdx,
-                    side: 'left',
+                    side: "left",
+                    themeName: pair.themeName || puzzleObj.theme,
                     solved: false
                 });
                 rawTiles.push({
-                    id: `t-${pairIdx}-R`,
-                    text: pair[1].toUpperCase(),
+                    id: "t-" + pairIdx + "-R",
+                    text: pair.right.toUpperCase(),
                     pairId: pairIdx,
-                    side: 'right',
+                    side: "right",
+                    themeName: pair.themeName || puzzleObj.theme,
                     solved: false
                 });
             });
@@ -846,15 +1004,14 @@
             renderAll();
         }
 
-        // --- 6. CORE GAMEPLAY INTERACTIONS ---
+        // --- 7. CORE GAMEPLAY INTERACTIONS ---
         function handleTileClick(tileId) {
             if (state.isGameOver || state.isLocked) return;
-            const tile = state.tiles.find(t => t.id === tileId);
+            const tile = state.tiles.find(function (t) { return t.id === tileId; });
             if (!tile || tile.solved) return;
 
             const existingIdx = state.selectedIds.indexOf(tileId);
             if (existingIdx !== -1) {
-                // Deselect
                 state.selectedIds.splice(existingIdx, 1);
                 sfx.deselect();
                 renderGrid();
@@ -876,33 +1033,40 @@
 
         function evaluateSelection() {
             state.isLocked = true;
-            const [id1, id2] = state.selectedIds;
-            const tile1 = state.tiles.find(t => t.id === id1);
-            const tile2 = state.tiles.find(t => t.id === id2);
+            const id1 = state.selectedIds[0];
+            const id2 = state.selectedIds[1];
+            const tile1 = state.tiles.find(function (t) { return t.id === id1; });
+            const tile2 = state.tiles.find(function (t) { return t.id === id2; });
 
-            // Check if they belong to the same pair (or accidentally spell another valid pair in the puzzle)
-            const matchedPairIdx = state.puzzle.pairs.findIndex(([left, right], idx) => {
-                const isPairSolved = state.solvedPairs.some(sp => sp.pairId === idx);
-                if (isPairSolved) return false;
-                return (tile1.text === left && tile2.text === right) ||
-                       (tile2.text === left && tile1.text === right);
+            if (!tile1 || !tile2) {
+                state.selectedIds = [];
+                state.isLocked = false;
+                renderGrid();
+                return;
+            }
+
+            const matchedPairIdx = state.puzzle.pairs.findIndex(function (pair, idx) {
+                const alreadySolved = state.solvedPairs.some(function (sp) { return sp.pairId === idx; });
+                if (alreadySolved) return false;
+                return (tile1.text === pair.left && tile2.text === pair.right) ||
+                       (tile2.text === pair.left && tile1.text === pair.right);
             });
 
             if (matchedPairIdx !== -1) {
-                // SUCCESSFUL REUNION!
                 sfx.match();
-                state.history.push('🟩');
+                state.history.push("🟩");
 
-                setTimeout(() => {
+                setTimeout(function () {
                     tile1.solved = true;
                     tile2.solved = true;
-                    const [leftWord, rightWord] = state.puzzle.pairs[matchedPairIdx];
+                    const pair = state.puzzle.pairs[matchedPairIdx];
                     const badgeStyle = SOLVED_BADGE_STYLES[state.solvedPairs.length % SOLVED_BADGE_STYLES.length];
 
                     state.solvedPairs.push({
                         pairId: matchedPairIdx,
-                        left: leftWord,
-                        right: rightWord,
+                        left: pair.left,
+                        right: pair.right,
+                        clue: pair.clue || "",
                         colorClass: badgeStyle
                     });
 
@@ -910,33 +1074,31 @@
                     state.isLocked = false;
                     renderAll();
 
-                    // Check Win Condition
-                    if (state.solvedPairs.length === 8) {
+                    if (state.solvedPairs.length === state.puzzle.pairs.length) {
                         handleGameEnd(true);
                     }
                 }, 220);
-
             } else {
-                // MISTAKE!
                 sfx.error();
-                state.history.push('🟥');
+                state.history.push("🟥");
 
-                // Animate shake on the two selected tiles
-                const el1 = document.querySelector(`[data-tile-id="${id1}"]`);
-                const el2 = document.querySelector(`[data-tile-id="${id2}"]`);
-                if (el1) el1.classList.add('animate-shake');
-                if (el2) el2.classList.add('animate-shake');
+                const el1 = document.querySelector('[data-tile-id="' + id1 + '"]');
+                const el2 = document.querySelector('[data-tile-id="' + id2 + '"]');
+                if (el1) el1.classList.add("animate-shake");
+                if (el2) el2.classList.add("animate-shake");
 
-                // Check if two prefixes or two suffixes were picked to give helpful feedback
-                if (tile1.side === 'left' && tile2.side === 'left') {
-                    showToast("Both are word beginnings!");
-                } else if (tile1.side === 'right' && tile2.side === 'right') {
-                    showToast("Both are word endings!");
+                // Helpful feedback toast
+                if (tile1.side === "left" && tile2.side === "left") {
+                    showToast("Both are starting halves!");
+                } else if (tile1.side === "right" && tile2.side === "right") {
+                    showToast("Both are ending halves!");
+                } else if (tile1.themeName && tile1.themeName === tile2.themeName) {
+                    showToast("Same theme (" + tile1.themeName + "), wrong halves!");
                 } else {
                     showToast("Not a matching pair!");
                 }
 
-                setTimeout(() => {
+                setTimeout(function () {
                     state.lives = Math.max(0, state.lives - 1);
                     state.selectedIds = [];
                     state.isLocked = false;
@@ -958,19 +1120,20 @@
                 return;
             }
 
-            // Find first unsolved pair
-            const unsolvedPairIdx = state.puzzle.pairs.findIndex((_, idx) =>
-                !state.solvedPairs.some(sp => sp.pairId === idx)
-            );
+            const unsolvedPairIdx = state.puzzle.pairs.findIndex(function (_, idx) {
+                return !state.solvedPairs.some(function (sp) { return sp.pairId === idx; });
+            });
             if (unsolvedPairIdx === -1) return;
 
             state.lives -= 1;
-            state.history.push('💡');
+            state.history.push("💡");
             renderLives(true);
             showToast("Hint used (-1 life): Reuniting a pair!");
 
-            const pairTiles = state.tiles.filter(t => t.pairId === unsolvedPairIdx && !t.solved);
-            state.selectedIds = pairTiles.map(t => t.id);
+            const pairTiles = state.tiles.filter(function (t) {
+                return t.pairId === unsolvedPairIdx && !t.solved;
+            });
+            state.selectedIds = pairTiles.map(function (t) { return t.id; });
             renderGrid();
             evaluateSelection();
         }
@@ -979,7 +1142,6 @@
             state.isGameOver = true;
             state.isWon = won;
 
-            // Update Stats
             const stats = getStats();
             stats.played += 1;
             if (won) {
@@ -991,34 +1153,34 @@
                 }
             } else {
                 stats.streak = 0;
-                // Auto-reveal remaining words on loss
-                state.puzzle.pairs.forEach(([left, right], idx) => {
-                    if (!state.solvedPairs.some(sp => sp.pairId === idx)) {
+                state.puzzle.pairs.forEach(function (pair, idx) {
+                    if (!state.solvedPairs.some(function (sp) { return sp.pairId === idx; })) {
                         state.solvedPairs.push({
                             pairId: idx,
-                            left,
-                            right,
+                            left: pair.left,
+                            right: pair.right,
+                            clue: pair.clue || "",
                             colorClass: "bg-slate-200/70 dark:bg-slate-800/80 border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-400 opacity-85"
                         });
                     }
                 });
-                state.tiles.forEach(t => t.solved = true);
+                state.tiles.forEach(function (t) { t.solved = true; });
             }
             saveStats(stats);
             renderAll();
 
-            // Open Results Modal after a short pause
-            setTimeout(() => {
-                populateResultsModal(stats);
-                openModal('modal-results');
+            setTimeout(function () {
+                populateResultsModal(stats, true);
+                openModal("modal-results");
             }, won ? 650 : 900);
         }
 
-        // --- 7. RENDERING FUNCTIONS ---
+        // --- 8. RENDERING FUNCTIONS ---
         function renderAll() {
-            document.getElementById('puzzle-subtitle').textContent = state.puzzle.title;
-            document.getElementById('puzzle-theme').textContent = state.puzzle.theme;
-            document.getElementById('progress-counter').textContent = `${state.solvedPairs.length} / 8`;
+            const totalPairs = state.puzzle.pairs.length;
+            document.getElementById("puzzle-subtitle").textContent = state.puzzle.title;
+            document.getElementById("puzzle-theme").textContent = state.puzzle.theme;
+            document.getElementById("progress-counter").textContent = state.solvedPairs.length + " / " + totalPairs;
 
             renderLives(false);
             renderSolved();
@@ -1026,122 +1188,139 @@
             updateActionButtons();
         }
 
-        function renderLives(animateLastLost = false) {
-            const container = document.getElementById('lives-container');
-            container.innerHTML = '';
+        function renderLives(animateLastLost) {
+            const container = document.getElementById("lives-container");
+            container.innerHTML = "";
             for (let i = 0; i < MAX_LIVES; i++) {
                 const active = i < state.lives;
-                const heart = document.createElement('span');
-                heart.className = `inline-block w-3.5 h-3.5 rounded-full transition-all duration-300 ${
+                const dot = document.createElement("span");
+                dot.className = "inline-block w-3.5 h-3.5 rounded-full transition-all duration-300 " + (
                     active
-                        ? 'bg-rose-500 shadow-sm shadow-rose-500/40 scale-100'
-                        : 'bg-slate-200 dark:bg-slate-800 scale-75'
-                }`;
+                        ? "bg-rose-500 shadow-sm shadow-rose-500/40 scale-100"
+                        : "bg-slate-200 dark:bg-slate-800 scale-75"
+                );
                 if (animateLastLost && i === state.lives) {
-                    heart.classList.add('animate-pulse-once');
+                    dot.classList.add("animate-pulse-once");
                 }
-                container.appendChild(heart);
+                container.appendChild(dot);
             }
         }
 
         function renderSolved() {
-            const container = document.getElementById('solved-container');
-            container.innerHTML = '';
-            state.solvedPairs.forEach((sp) => {
-                const badge = document.createElement('div');
-                badge.className = `animate-pop-in flex items-center justify-between px-3.5 py-2.5 rounded-xl border font-mono text-xs sm:text-sm font-bold ${sp.colorClass}`;
-                badge.innerHTML = `
-                    <span class="tracking-wide">${sp.left}<span class="opacity-40 mx-0.5">·</span>${sp.right}</span>
-                    <svg class="w-4 h-4 opacity-75 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                        <polyline points="20 6 9 17 4 12"></polyline>
-                    </svg>
-                `;
+            const container = document.getElementById("solved-container");
+            container.innerHTML = "";
+            state.solvedPairs.forEach(function (sp) {
+                const badge = document.createElement("div");
+                badge.className = "animate-pop-in flex flex-col px-3.5 py-2 rounded-xl border " + sp.colorClass;
+
+                const topRow = document.createElement("div");
+                topRow.className = "flex items-center justify-between font-mono text-xs sm:text-sm font-bold";
+                topRow.innerHTML =
+                    '<span class="tracking-wide">' + escapeHtml(sp.left) + '<span class="opacity-40 mx-0.5">·</span>' + escapeHtml(sp.right) + "</span>" +
+                    '<svg class="w-4 h-4 opacity-75 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+
+                badge.appendChild(topRow);
+
+                if (sp.clue) {
+                    const clueEl = document.createElement("span");
+                    clueEl.className = "text-[11px] opacity-80 leading-snug mt-0.5 font-sans";
+                    clueEl.textContent = sp.clue;
+                    badge.appendChild(clueEl);
+                }
+
                 container.appendChild(badge);
             });
         }
 
         function renderGrid() {
-            const container = document.getElementById('grid-container');
-            container.innerHTML = '';
+            const container = document.getElementById("grid-container");
+            container.innerHTML = "";
 
-            const remainingTiles = state.tiles.filter(t => !t.solved);
+            const remainingTiles = state.tiles.filter(function (t) { return !t.solved; });
             if (remainingTiles.length === 0) {
-                container.classList.add('hidden');
+                container.classList.add("hidden");
                 return;
             }
-            container.classList.remove('hidden');
+            container.classList.remove("hidden");
 
-            remainingTiles.forEach(tile => {
+            remainingTiles.forEach(function (tile) {
                 const isSelected = state.selectedIds.includes(tile.id);
-                const btn = document.createElement('button');
-                btn.type = 'button';
+                const btn = document.createElement("button");
+                btn.type = "button";
                 btn.dataset.tileId = tile.id;
-                btn.className = `word-tile h-14 sm:h-16 px-1.5 rounded-2xl font-mono font-bold text-xs sm:text-sm md:text-base tracking-tight flex items-center justify-center text-center break-all leading-tight cursor-pointer ${
-                    isSelected ? 'selected' : ''
-                }`;
+                btn.className = "word-tile h-14 sm:h-16 px-1.5 rounded-2xl font-mono font-bold text-xs sm:text-sm md:text-base tracking-tight flex items-center justify-center text-center break-all leading-tight cursor-pointer " + (
+                    isSelected ? "selected" : ""
+                );
                 btn.textContent = tile.text;
-                btn.addEventListener('click', () => handleTileClick(tile.id));
+                btn.addEventListener("click", function () { handleTileClick(tile.id); });
                 container.appendChild(btn);
             });
         }
 
         function updateActionButtons() {
-            const activeControls = document.getElementById('active-controls');
-            const endgameControls = document.getElementById('endgame-controls');
-            const deselectBtn = document.getElementById('btn-deselect');
+            const activeControls = document.getElementById("active-controls");
+            const endgameControls = document.getElementById("endgame-controls");
+            const deselectBtn = document.getElementById("btn-deselect");
 
             if (state.isGameOver) {
-                activeControls.classList.add('hidden');
-                endgameControls.classList.remove('hidden');
-                endgameControls.classList.add('flex');
+                activeControls.classList.add("hidden");
+                endgameControls.classList.remove("hidden");
+                endgameControls.classList.add("flex");
             } else {
-                activeControls.classList.remove('hidden');
-                endgameControls.classList.add('hidden');
-                endgameControls.classList.remove('flex');
+                activeControls.classList.remove("hidden");
+                endgameControls.classList.add("hidden");
+                endgameControls.classList.remove("flex");
                 deselectBtn.disabled = state.selectedIds.length === 0;
             }
         }
 
-        // --- 8. TOASTS, MODALS & CLIPBOARD ---
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        // --- 9. TOASTS, MODALS & CLIPBOARD ---
         let toastTimeout = null;
         function showToast(msg) {
-            const banner = document.getElementById('toast-banner');
+            const banner = document.getElementById("toast-banner");
             banner.textContent = msg;
-            banner.classList.remove('opacity-0', '-translate-y-1');
-            banner.classList.add('opacity-100', 'translate-y-0');
+            banner.classList.remove("opacity-0", "-translate-y-1");
+            banner.classList.add("opacity-100", "translate-y-0");
 
             clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => {
-                banner.classList.remove('opacity-100', 'translate-y-0');
-                banner.classList.add('opacity-0', '-translate-y-1');
-            }, 2100);
+            toastTimeout = setTimeout(function () {
+                banner.classList.remove("opacity-100", "translate-y-0");
+                banner.classList.add("opacity-0", "-translate-y-1");
+            }, 2200);
         }
 
         function openModal(id) {
             const modal = document.getElementById(id);
             if (!modal) return;
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
         }
 
         function closeModal(id) {
             const modal = document.getElementById(id);
             if (!modal) return;
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
         }
 
-        // Reliable Clipboard Helper (works inside sandboxed iframes & GitHub Pages)
         function copyTextToClipboard(text, onSuccess) {
-            const textarea = document.createElement('textarea');
+            const textarea = document.createElement("textarea");
             textarea.value = text;
-            textarea.style.position = 'fixed';
-            textarea.style.opacity = '0';
+            textarea.style.position = "fixed";
+            textarea.style.opacity = "0";
             document.body.appendChild(textarea);
             textarea.focus();
             textarea.select();
             try {
-                document.execCommand('copy');
+                document.execCommand("copy");
                 if (onSuccess) onSuccess();
             } catch (err) {
                 showToast("Could not copy automatically.");
@@ -1149,54 +1328,60 @@
             document.body.removeChild(textarea);
         }
 
-        // --- 9. RESULTS & SHARE GRID ---
+        // --- 10. RESULTS, STATS & SHARE GRID ---
         function generateShareText() {
-            // Chunk history into rows of 4 emojis for clean Wordle-style alignment
             const rows = [];
             for (let i = 0; i < state.history.length; i += 4) {
-                rows.push(state.history.slice(i, i + 4).join(''));
+                rows.push(state.history.slice(i, i + 4).join(""));
             }
-            const scoreLabel = state.isWon ? `${state.lives}/${MAX_LIVES} ❤️` : `X/${MAX_LIVES} 💔`;
-            const baseUrl = window.location.href.split('#')[0];
-            const shareLink = state.puzzle.isCustom ? window.location.href : baseUrl;
+            const scoreLabel = state.isWon ? (state.lives + "/" + MAX_LIVES + " ❤️") : ("X/" + MAX_LIVES + " 💔");
+            const baseUrl = window.location.href.split("#")[0];
+            const shareLink = state.puzzle && state.puzzle.isCustom ? window.location.href : baseUrl;
 
             return [
-                `REUNION — ${state.puzzle.title}`,
-                `Theme: ${state.puzzle.theme}`,
-                `Lives: ${scoreLabel}`,
-                ``,
-                rows.join('\n'),
-                ``,
+                "REUNION — " + state.puzzle.title,
+                "Theme: " + state.puzzle.theme,
+                "Lives: " + scoreLabel,
+                "",
+                rows.join("\n"),
+                "",
                 shareLink
-            ].join('\n');
+            ].join("\n");
         }
 
-        function populateResultsModal(stats) {
-            document.getElementById('results-emoji-header').textContent = state.isWon ? '🎉' : '🧩';
-            document.getElementById('results-title').textContent = state.isWon
-                ? (state.lives === MAX_LIVES ? 'Flawless Reunion!' : 'Splendid Reunion!')
-                : 'Out of Lives!';
-            document.getElementById('results-subtitle').textContent = state.isWon
-                ? `Reunited all 8 words with ${state.lives} ${state.lives === 1 ? 'life' : 'lives'} left.`
-                : `Here are all 8 reunited words for "${state.puzzle.theme}".`;
+        function populateResultsModal(stats, showShareBox) {
+            const shareSection = document.getElementById("share-section");
+            if (state.isGameOver && showShareBox) {
+                document.getElementById("results-emoji-header").textContent = state.isWon ? "🎉" : "🧩";
+                document.getElementById("results-title").textContent = state.isWon
+                    ? (state.lives === MAX_LIVES ? "Flawless Reunion!" : "Splendid Reunion!")
+                    : "Out of Lives!";
+                document.getElementById("results-subtitle").textContent = state.isWon
+                    ? "Reunited all 8 words with " + state.lives + (state.lives === 1 ? " life" : " lives") + " left."
+                    : 'Here are all 8 reunited words for "' + state.puzzle.theme + '".';
+                shareSection.classList.remove("hidden");
+                document.getElementById("share-preview-box").textContent = generateShareText();
+            } else {
+                document.getElementById("results-emoji-header").textContent = "📊";
+                document.getElementById("results-title").textContent = "Your Reunion Stats";
+                document.getElementById("results-subtitle").textContent = "Finish today's puzzle to share your result grid!";
+                shareSection.classList.add("hidden");
+            }
 
-            document.getElementById('stat-played').textContent = stats.played;
+            document.getElementById("stat-played").textContent = stats.played;
             const winPct = stats.played > 0 ? Math.round((stats.won / stats.played) * 100) : 0;
-            document.getElementById('stat-winrate').textContent = `${winPct}%`;
-            document.getElementById('stat-streak').textContent = stats.streak;
-
-            document.getElementById('share-preview-box').textContent = generateShareText();
+            document.getElementById("stat-winrate").textContent = winPct + "%";
+            document.getElementById("stat-streak").textContent = stats.streak;
         }
 
-        // --- 10. ARCHIVE & CUSTOM CREATOR UI ---
+        // --- 11. ARCHIVE & CUSTOM CREATOR UI ---
         function renderArchiveList() {
-            const container = document.getElementById('archive-list');
+            const container = document.getElementById("archive-list");
             const stats = getStats();
-            container.innerHTML = '';
+            container.innerHTML = "";
 
-            // Generate the last 14 days of daily puzzles dynamically
             const today = new Date();
-            const datePicker = document.getElementById('archive-date-picker');
+            const datePicker = document.getElementById("archive-date-picker");
             if (datePicker && !datePicker.value) {
                 datePicker.value = getLocalDateString(today);
             }
@@ -1209,227 +1394,318 @@
 
                 const isCompleted = stats.completedIds.includes(p.id);
                 const isCurrent = state.puzzle && state.puzzle.id === p.id;
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className = `w-full text-left p-3.5 rounded-2xl border transition-all flex items-center justify-between ${
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "w-full text-left p-3.5 rounded-2xl border transition-all flex items-center justify-between " + (
                     isCurrent
-                        ? 'border-sky-500 bg-sky-500/10'
-                        : 'border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/70'
-                }`;
-                btn.innerHTML = `
-                    <div>
-                        <div class="flex items-center gap-2">
-                            <span class="font-extrabold text-sm">${offset === 0 ? 'Today — ' : ''}${p.title}</span>
-                            ${isCurrent ? '<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-sky-500 text-white">Playing</span>' : ''}
-                        </div>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Theme: ${p.theme}</p>
-                    </div>
-                    <div>
-                        ${isCompleted
+                        ? "border-indigo-500 bg-indigo-500/10"
+                        : "border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/70"
+                );
+                btn.innerHTML =
+                    "<div>" +
+                        '<div class="flex items-center gap-2">' +
+                            '<span class="font-extrabold text-sm">' + (offset === 0 ? "Today — " : "") + escapeHtml(p.title) + "</span>" +
+                            (isCurrent ? '<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-indigo-600 text-white">Playing</span>' : "") +
+                        "</div>" +
+                        '<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Theme: ' + escapeHtml(p.theme) + "</p>" +
+                    "</div>" +
+                    "<div>" +
+                        (isCompleted
                             ? '<span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 font-bold text-xs">✓</span>'
-                            : '<span class="text-xs font-bold text-slate-400">Play →</span>'}
-                    </div>
-                `;
-                btn.addEventListener('click', () => {
+                            : '<span class="text-xs font-bold text-slate-400">Play →</span>') +
+                    "</div>";
+
+                btn.addEventListener("click", function () {
                     if (window.location.hash) {
-                        history.replaceState(null, '', window.location.pathname + window.location.search);
+                        history.replaceState(null, "", window.location.pathname + window.location.search);
                     }
                     loadPuzzle(p);
-                    closeModal('modal-archive');
+                    closeModal("modal-archive");
                 });
                 container.appendChild(btn);
             }
         }
 
-        function extractCustomPuzzleFromForm() {
-            const errEl = document.getElementById('custom-error-msg');
-            errEl.classList.add('hidden');
+        function initCustomCreatorInputs() {
+            const container = document.getElementById("custom-pairs-inputs");
+            if (!container) return;
+            container.innerHTML = "";
 
-            const theme = document.getElementById('custom-theme-input').value.trim();
+            for (let i = 0; i < 8; i++) {
+                const row = document.createElement("div");
+                row.className = "flex items-center gap-2";
+                row.innerHTML =
+                    '<span class="w-5 text-xs font-mono font-bold text-slate-400 text-right">' + (i + 1) + ".</span>" +
+                    '<input type="text" maxlength="12" placeholder="LEFT" class="custom-left flex-1 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono text-xs font-bold uppercase focus:outline-none focus:ring-2 focus:ring-indigo-500">' +
+                    '<span class="text-slate-400 font-bold">+</span>' +
+                    '<input type="text" maxlength="12" placeholder="RIGHT" class="custom-right flex-1 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono text-xs font-bold uppercase focus:outline-none focus:ring-2 focus:ring-indigo-500">';
+                container.appendChild(row);
+            }
+        }
+
+        function extractCustomPuzzleFromForm() {
+            const errEl = document.getElementById("custom-error-msg");
+            errEl.classList.add("hidden");
+
+            const theme = document.getElementById("custom-theme-input").value.trim();
             if (!theme) {
                 errEl.textContent = "Please enter a Theme Hint.";
-                errEl.classList.remove('hidden');
+                errEl.classList.remove("hidden");
                 return null;
             }
 
-            const lefts = Array.from(document.querySelectorAll('.custom-left')).map(el => el.value.trim().toUpperCase().replace(/[^A-Z]/g, ''));
-            const rights = Array.from(document.querySelectorAll('.custom-right')).map(el => el.value.trim().toUpperCase().replace(/[^A-Z]/g, ''));
+            const lefts = Array.from(document.querySelectorAll(".custom-left")).map(function (el) {
+                return el.value.trim().toUpperCase().replace(/[^A-Z]/g, "");
+            });
+            const rights = Array.from(document.querySelectorAll(".custom-right")).map(function (el) {
+                return el.value.trim().toUpperCase().replace(/[^A-Z]/g, "");
+            });
 
             const pairs = [];
+            const seenHalves = new Set();
+
             for (let i = 0; i < 8; i++) {
                 if (!lefts[i] || !rights[i]) {
-                    errEl.textContent = `Please complete both halves for Row #${i + 1} (letters A-Z only).`;
-                    errEl.classList.remove('hidden');
+                    errEl.textContent = "Please complete both halves for Row #" + (i + 1) + " (letters A–Z only).";
+                    errEl.classList.remove("hidden");
                     return null;
                 }
+                if (seenHalves.has(lefts[i]) || seenHalves.has(rights[i])) {
+                    errEl.textContent = "Duplicate tile found in Row #" + (i + 1) + ". All 16 halves must be unique.";
+                    errEl.classList.remove("hidden");
+                    return null;
+                }
+                seenHalves.add(lefts[i]);
+                seenHalves.add(rights[i]);
                 pairs.push([lefts[i], rights[i]]);
             }
 
-            return { theme, pairs };
+            return { theme: theme, pairs: pairs };
         }
 
-        // --- 11. EVENT LISTENERS & BOOTSTRAP ---
-        document.addEventListener('DOMContentLoaded', () => {
-            // Theme setup (respects system preference or saved choice)
-            const savedTheme = localStorage.getItem('reunion_theme');
-            if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-                document.documentElement.classList.add('dark');
-            }
+        // --- 12. DEFENSIVE BOOTSTRAP & EVENT LISTENERS ---
+        document.addEventListener("DOMContentLoaded", function () {
+            try {
+                // Theme setup
+                let savedTheme = null;
+                try {
+                    savedTheme = localStorage.getItem(STORAGE_KEY_THEME);
+                } catch (e) {}
 
-            // Sound icon sync
-            if (!sfx.enabled) {
-                document.getElementById('icon-sound-on').classList.add('hidden');
-                document.getElementById('icon-sound-off').classList.remove('hidden');
-            }
-
-            // Header Buttons
-            document.getElementById('btn-help').addEventListener('click', () => openModal('modal-help'));
-            document.getElementById('btn-archive').addEventListener('click', () => {
-                renderArchiveList();
-                openModal('modal-archive');
-            });
-            document.getElementById('btn-practice').addEventListener('click', () => {
-                if (window.location.hash) {
-                    history.replaceState(null, '', window.location.pathname + window.location.search);
+                if (savedTheme === "dark" || (!savedTheme && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+                    document.documentElement.classList.add("dark");
                 }
-                const randomSeed = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
-                const practicePuzzle = generatePuzzleForSeed(randomSeed, 'Endless Practice', false);
-                loadPuzzle(practicePuzzle);
-                showToast("New Practice Puzzle loaded!");
-            });
-            document.getElementById('btn-create').addEventListener('click', () => openModal('modal-create'));
 
-            // Date Picker in Calendar Modal
-            document.getElementById('btn-load-date').addEventListener('click', () => {
-                const picked = document.getElementById('archive-date-picker').value;
-                if (!picked) {
-                    showToast("Please pick a valid date.");
-                    return;
+                // Sound icon sync
+                if (!sfx.enabled) {
+                    document.getElementById("icon-sound-on").classList.add("hidden");
+                    document.getElementById("icon-sound-off").classList.remove("hidden");
                 }
-                if (window.location.hash) {
-                    history.replaceState(null, '', window.location.pathname + window.location.search);
-                }
-                loadPuzzle(getDailyPuzzle(picked));
-                closeModal('modal-archive');
-            });
 
-            document.getElementById('btn-theme').addEventListener('click', () => {
-                const isDark = document.documentElement.classList.toggle('dark');
-                localStorage.setItem('reunion_theme', isDark ? 'dark' : 'light');
-            });
-
-            // Gameplay Controls
-            document.getElementById('btn-shuffle').addEventListener('click', () => {
-                if (state.isGameOver || state.isLocked) return;
-                state.tiles = shuffleArray(state.tiles);
-                sfx.deselect();
-                renderGrid();
-            });
-
-            document.getElementById('btn-deselect').addEventListener('click', () => {
-                if (state.selectedIds.length === 0) return;
-                state.selectedIds = [];
-                sfx.deselect();
-                renderGrid();
-                updateActionButtons();
-            });
-
-            document.getElementById('btn-hint').addEventListener('click', useHint);
-
-            // End-game Controls
-            document.getElementById('btn-view-results').addEventListener('click', () => {
-                populateResultsModal(getStats());
-                openModal('modal-results');
-            });
-
-            document.getElementById('btn-next-puzzle').addEventListener('click', () => {
-                if (window.location.hash) {
-                    history.replaceState(null, '', window.location.pathname + window.location.search);
-                }
-                const randomSeed = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
-                const practicePuzzle = generatePuzzleForSeed(randomSeed, 'Endless Practice', false);
-                loadPuzzle(practicePuzzle);
-                showToast("New Practice Puzzle loaded!");
-            });
-
-            // Copy Share Grid
-            document.getElementById('btn-copy-share').addEventListener('click', () => {
-                const text = generateShareText();
-                copyTextToClipboard(text, () => {
-                    const label = document.getElementById('copy-share-text');
-                    label.textContent = 'Copied to Clipboard!';
-                    setTimeout(() => label.textContent = 'Copy Result', 2200);
+                // Header Buttons
+                document.getElementById("btn-help").addEventListener("click", function () {
+                    openModal("modal-help");
                 });
-            });
 
-            // Custom Puzzle Creator
-            initCustomCreatorInputs();
-
-            document.getElementById('btn-fill-sample').addEventListener('click', () => {
-                document.getElementById('custom-theme-input').value = "Out of This World";
-                const sample = [
-                    ["SPACE", "SHIP"], ["BLACK", "HOLE"], ["STAR", "DUST"], ["ASTEROID", "BELT"],
-                    ["SOLAR", "FLARE"], ["MOON", "WALK"], ["LIGHT", "YEAR"], ["COSMIC", "RAY"]
-                ];
-                const lefts = document.querySelectorAll('.custom-left');
-                const rights = document.querySelectorAll('.custom-right');
-                sample.forEach((pair, idx) => {
-                    lefts[idx].value = pair[0];
-                    rights[idx].value = pair[1];
+                document.getElementById("btn-archive").addEventListener("click", function () {
+                    renderArchiveList();
+                    openModal("modal-archive");
                 });
-            });
 
-            document.getElementById('btn-play-custom').addEventListener('click', () => {
-                const data = extractCustomPuzzleFromForm();
-                if (!data) return;
-                const encoded = encodeCustomPuzzle(data.theme, data.pairs);
-                window.location.hash = `custom=${encoded}`;
-                const customObj = decodeCustomPuzzle(window.location.hash);
-                if (customObj) {
-                    loadPuzzle(customObj);
-                    closeModal('modal-create');
-                    showToast("Loaded your custom puzzle!");
+                document.getElementById("btn-stats").addEventListener("click", function () {
+                    populateResultsModal(getStats(), state.isGameOver);
+                    openModal("modal-results");
+                });
+
+                document.getElementById("btn-practice").addEventListener("click", function () {
+                    if (window.location.hash) {
+                        history.replaceState(null, "", window.location.pathname + window.location.search);
+                    }
+                    const randomSeed = Date.now() + "-" + Math.random().toString(36).slice(2, 8);
+                    const practicePuzzle = generatePuzzleForSeed(randomSeed, "Endless Practice", false);
+                    loadPuzzle(practicePuzzle);
+                    showToast("New Practice Puzzle loaded!");
+                });
+
+                document.getElementById("btn-create").addEventListener("click", function () {
+                    openModal("modal-create");
+                });
+
+                document.getElementById("btn-sound").addEventListener("click", function () {
+                    sfx.enabled = !sfx.enabled;
+                    try {
+                        localStorage.setItem(STORAGE_KEY_SOUND, String(sfx.enabled));
+                    } catch (e) {}
+                    document.getElementById("icon-sound-on").classList.toggle("hidden", !sfx.enabled);
+                    document.getElementById("icon-sound-off").classList.toggle("hidden", sfx.enabled);
+                    if (sfx.enabled) sfx.select();
+                });
+
+                document.getElementById("btn-theme").addEventListener("click", function () {
+                    const isDark = document.documentElement.classList.toggle("dark");
+                    try {
+                        localStorage.setItem(STORAGE_KEY_THEME, isDark ? "dark" : "light");
+                    } catch (e) {}
+                });
+
+                // Date Picker in Calendar Modal
+                document.getElementById("btn-load-date").addEventListener("click", function () {
+                    const picked = document.getElementById("archive-date-picker").value;
+                    if (!picked) {
+                        showToast("Please pick a valid date.");
+                        return;
+                    }
+                    if (window.location.hash) {
+                        history.replaceState(null, "", window.location.pathname + window.location.search);
+                    }
+                    loadPuzzle(getDailyPuzzle(picked));
+                    closeModal("modal-archive");
+                });
+
+                // Gameplay Controls
+                document.getElementById("btn-shuffle").addEventListener("click", function () {
+                    if (state.isGameOver || state.isLocked) return;
+                    state.tiles = shuffleArray(state.tiles);
+                    sfx.deselect();
+                    renderGrid();
+                });
+
+                document.getElementById("btn-deselect").addEventListener("click", function () {
+                    if (state.selectedIds.length === 0) return;
+                    state.selectedIds = [];
+                    sfx.deselect();
+                    renderGrid();
+                    updateActionButtons();
+                });
+
+                document.getElementById("btn-hint").addEventListener("click", useHint);
+
+                // End-game Controls
+                document.getElementById("btn-view-results").addEventListener("click", function () {
+                    populateResultsModal(getStats(), true);
+                    openModal("modal-results");
+                });
+
+                document.getElementById("btn-next-puzzle").addEventListener("click", function () {
+                    if (window.location.hash) {
+                        history.replaceState(null, "", window.location.pathname + window.location.search);
+                    }
+                    const randomSeed = Date.now() + "-" + Math.random().toString(36).slice(2, 8);
+                    const practicePuzzle = generatePuzzleForSeed(randomSeed, "Endless Practice", false);
+                    loadPuzzle(practicePuzzle);
+                    showToast("New Practice Puzzle loaded!");
+                });
+
+                // Copy Share Grid
+                document.getElementById("btn-copy-share").addEventListener("click", function () {
+                    const text = generateShareText();
+                    copyTextToClipboard(text, function () {
+                        const label = document.getElementById("copy-share-text");
+                        label.textContent = "Copied to Clipboard!";
+                        setTimeout(function () {
+                            label.textContent = "Copy Result";
+                        }, 2200);
+                    });
+                });
+
+                // Custom Puzzle Creator
+                initCustomCreatorInputs();
+
+                document.getElementById("btn-fill-sample").addEventListener("click", function () {
+                    document.getElementById("custom-theme-input").value = "Out of This World";
+                    const sample = [
+                        ["SPACE", "SHIP"], ["BLACK", "HOLE"], ["STAR", "DUST"], ["ASTEROID", "BELT"],
+                        ["SOLAR", "FLARE"], ["MOON", "WALK"], ["LIGHT", "YEAR"], ["COSMIC", "RAY"]
+                    ];
+                    const lefts = document.querySelectorAll(".custom-left");
+                    const rights = document.querySelectorAll(".custom-right");
+                    sample.forEach(function (pair, idx) {
+                        lefts[idx].value = pair[0];
+                        rights[idx].value = pair[1];
+                    });
+                });
+
+                document.getElementById("btn-play-custom").addEventListener("click", function () {
+                    const data = extractCustomPuzzleFromForm();
+                    if (!data) return;
+                    const encoded = encodeCustomPuzzle(data.theme, data.pairs);
+                    window.location.hash = "custom=" + encoded;
+                    const customObj = decodeCustomPuzzle(window.location.hash);
+                    if (customObj) {
+                        loadPuzzle(customObj);
+                        closeModal("modal-create");
+                        showToast("Loaded your custom puzzle!");
+                    }
+                });
+
+                document.getElementById("btn-share-custom").addEventListener("click", function () {
+                    const data = extractCustomPuzzleFromForm();
+                    if (!data) return;
+                    const encoded = encodeCustomPuzzle(data.theme, data.pairs);
+                    const shareUrl = window.location.href.split("#")[0] + "#custom=" + encoded;
+                    copyTextToClipboard(shareUrl, function () {
+                        showToast("Custom puzzle link copied! Ready to share.");
+                    });
+                });
+
+                // Modal Backdrop & Close Button Handlers
+                document.querySelectorAll("[data-close-modal]").forEach(function (btn) {
+                    btn.addEventListener("click", function () {
+                        closeModal(btn.dataset.closeModal);
+                    });
+                });
+
+                document.querySelectorAll('[id^="modal-"]').forEach(function (modal) {
+                    modal.addEventListener("click", function (e) {
+                        if (e.target === modal) closeModal(modal.id);
+                    });
+                });
+
+                // Recovery button handler
+                document.getElementById("btn-recover-reset").addEventListener("click", function () {
+                    try {
+                        localStorage.removeItem(STORAGE_KEY_STATS);
+                    } catch (e) {}
+                    document.getElementById("fatal-error-banner").classList.add("hidden");
+                    loadPuzzle(getDailyPuzzle());
+                });
+
+                // Check URL Hash for Custom Shared Puzzle on Startup
+                if (window.location.hash.startsWith("#custom=")) {
+                    const customPuzzle = decodeCustomPuzzle(window.location.hash);
+                    if (customPuzzle) {
+                        loadPuzzle(customPuzzle);
+                        return;
+                    }
                 }
-            });
 
-            document.getElementById('btn-share-custom').addEventListener('click', () => {
-                const data = extractCustomPuzzleFromForm();
-                if (!data) return;
-                const encoded = encodeCustomPuzzle(data.theme, data.pairs);
-                const shareUrl = `${window.location.href.split('#')[0]}#custom=${encoded}`;
-                copyTextToClipboard(shareUrl, () => {
-                    showToast("Custom puzzle link copied! Ready to share.");
-                });
-            });
+                // Load Today's Daily Puzzle
+                const stats = getStats();
+                loadPuzzle(getDailyPuzzle());
 
-            // Modal Backdrop & Close Button Handlers
-            document.querySelectorAll('[data-close-modal]').forEach(btn => {
-                btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
-            });
+                // Show How-to-Play automatically on very first visit
+                let seenHelp = false;
+                try {
+                    seenHelp = Boolean(localStorage.getItem(STORAGE_KEY_HELP));
+                    if (stats.played === 0 && !seenHelp) {
+                        localStorage.setItem(STORAGE_KEY_HELP, "true");
+                    }
+                } catch (e) {}
 
-            document.querySelectorAll('[id^="modal-"]').forEach(modal => {
-                modal.addEventListener('click', (e) => {
-                    if (e.target === modal) closeModal(modal.id);
-                });
-            });
-
-            // Check URL Hash for Custom Shared Puzzle on Startup
-            if (window.location.hash.startsWith('#custom=')) {
-                const customPuzzle = decodeCustomPuzzle(window.location.hash);
-                if (customPuzzle) {
-                    loadPuzzle(customPuzzle);
-                    return;
+                if (stats.played === 0 && !seenHelp) {
+                    setTimeout(function () { openModal("modal-help"); }, 350);
                 }
-            }
 
-            // Load Today's unique Date-Seeded Daily Puzzle
-            const stats = getStats();
-            loadPuzzle(getDailyPuzzle());
-
-            // Show How-to-Play automatically on very first visit
-            if (stats.played === 0 && !localStorage.getItem('reunion_seen_help')) {
-                localStorage.setItem('reunion_seen_help', 'true');
-                setTimeout(() => openModal('modal-help'), 400);
+            } catch (err) {
+                // Defensive recovery: never stay stuck on "Loading theme..."
+                const banner = document.getElementById("fatal-error-banner");
+                const errText = document.getElementById("fatal-error-text");
+                if (banner && errText) {
+                    errText.textContent = "Recovered from startup issue: " + (err && err.message ? err.message : "Unknown error");
+                    banner.classList.remove("hidden");
+                }
+                const themeEl = document.getElementById("puzzle-theme");
+                if (themeEl) themeEl.textContent = "Nature & Weather (Fallback)";
             }
         });
     </script>
